@@ -5,15 +5,6 @@
 #include <unordered_map>
 #include <algorithm>
 
-// void solution1(const std::vector<std::string>& lines) {
-//     if (lines.empty()) return;
-//     std::unordered_map<int, int>
-
-//     for (const auto& line : lines){
-
-//     }
-// }
-
 int main()
 {
     //const std::string path = "input/day1_part1_sample.txt";
@@ -38,7 +29,7 @@ int main()
     // Print solution for part 1
     std::cout << "part 1: " << acc << '\n';
     
-    
+
     int n = sorted_crates.size();
     acc = 1;
     for (int i = n-1; i >= n-3; i--)
