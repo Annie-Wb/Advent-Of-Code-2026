@@ -19,17 +19,17 @@ Anyway, here is a table of the results from different tests. Makefile flags (`-s
 | 2,022       | 796 µs   | 793 µs     | 701 µs          | 1.0x          | 1.1x         |
 | 100,000     | 3.3 ms   | 2.6 ms     | 0.9 ms          | 1.3x          | 3.7x         |
 | 1,000,000   | 26.8 ms  | 21.2 ms    | 2.8 ms          | 1.3x          | 9.6x         |
-| 10,000,000  | 257.5 ms | 210.1 ms   | 23.1 ms         | 1.2x          | 11.2x        |
+| 10,000,000  | 258.9 ms | 210.7 ms   | 23.2 ms         | 1.2x          | 11.2x        |
 
 Input parsing on 10,000,000 input lines, on day1_count:
 
 | read/parse approach                       | time     | speedup |
 | ----------------------------------------- | -------: | ------: |
-| `std::getline` + `std::stoi`              | 209.2 ms | 1.0x    |
-| `std::getline` + `std::from_chars`        | 136.4 ms | 1.5x    |
-| `std::istreambuf_iterator` + `from_chars` | 75.3 ms  | 2.8x    |
-| `seekg`/`read` + manual parsing           | 30.8 ms  | 6.8x    |
-| `mmap` + manual parsing                   | 22.8 ms  | 9.2x    |
+| `std::getline` + `std::stoi`              | 210.7 ms | 1.0x    |
+| `std::getline` + `std::from_chars`        | 135.0 ms | 1.6x    |
+| `std::istreambuf_iterator` + `from_chars` | 76.4 ms  | 2.8x    |
+| `seekg`/`read` + manual parsing           | 30.7 ms  | 6.9x    |
+| `mmap` + manual parsing                   | 23.2 ms  | 9.1x    |
 
 So, in conclusion, mmap is the best way to read a file, and counting sort + included std::sort is best for this problem. The end.
 
