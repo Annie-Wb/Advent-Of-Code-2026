@@ -25,7 +25,6 @@ int main()
     {
         int key = std::stoi(line);
         crates[key]++;
-        // std::cout << "After: " << crates.find(key)->second << '\n';
     }
     std::vector<std::pair<int, int>> sorted_crates(crates.begin(), crates.end());
     std::sort(sorted_crates.begin(), sorted_crates.end(), [](const auto &a, const auto &b)
@@ -39,14 +38,13 @@ int main()
     // Print solution for part 1
     std::cout << "part 1: " << acc << '\n';
     
+    
+    int n = sorted_crates.size();
     acc = 1;
-    std::sort(sorted_crates.begin(), sorted_crates.end(), [](const auto &a, const auto &b)
-              { return a.second < b.second; });
-    for (int i = 0; i < 3; i++)
+    for (int i = n-1; i >= n-3; i--)
     {
         acc *= sorted_crates[i].first;
     }
-    
     // Print solution for part 2
     std::cout << "part 2: " << acc << '\n';
     return 0;
