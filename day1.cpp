@@ -2,28 +2,52 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <unordered_map>
+#include <algorithm>
 
-int main(int argc, char** argv) {
-    const std::string path = argc > 1 ? argv[1] : "input/day1.txt";
-    
+// void solution1(const std::vector<std::string>& lines) {
+//     if (lines.empty()) return;
+//     std::unordered_map<int, int>
+
+//     for (const auto& line : lines){
+
+//     }
+// }
+
+int main()
+{
+    //const std::string path = "input/day1_part1_sample.txt";
+    const std::string path = "input/day1_part1_puzzle.txt";
     std::ifstream in(path);
-    if (!in) {
-        std::cerr << "cannot open " << path << '\n';
-        return 1;
-    }
 
-    std::vector<std::string> lines;
-    for (std::string line; std::getline(in, line);) {
-        lines.push_back(line);
+    std::unordered_map<int, int> crates;
+    for (std::string line; std::getline(in, line);)
+    {
+        int key = std::stoi(line);
+        crates[key]++;
+        // std::cout << "After: " << crates.find(key)->second << '\n';
     }
+    std::vector<std::pair<int, int>> sorted_crates(crates.begin(), crates.end());
+    std::sort(sorted_crates.begin(), sorted_crates.end(), [](const auto &a, const auto &b)
+              { return a.second > b.second; });
 
+    int acc = 1;
+    for (int i = 0; i < 3; i++)
+    {
+        acc *= sorted_crates[i].first;
+    }
     // Print solution for part 1
-    for (const auto& line : lines) {
-        std::cout << line << '\n';
+    std::cout << "part 1: " << acc << '\n';
+    
+    acc = 1;
+    std::sort(sorted_crates.begin(), sorted_crates.end(), [](const auto &a, const auto &b)
+              { return a.second < b.second; });
+    for (int i = 0; i < 3; i++)
+    {
+        acc *= sorted_crates[i].first;
     }
-    //std::cout << "part 1: " << lines[1] << '\n';
     
     // Print solution for part 2
-    // std::cout << "part 2: " << 0 << '\n';
+    std::cout << "part 2: " << acc << '\n';
     return 0;
 }
