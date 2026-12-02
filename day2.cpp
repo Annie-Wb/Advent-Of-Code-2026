@@ -19,21 +19,18 @@ int main()
     int dist = 0;
     for (int i = 0; i < n; i++)
     {
-        std::cout << "color: " << colors[i] << '\n';
 
-        if (colors[i] == order[(pos + 1) % 6])
+        if (colors[i] == order[pos])
         {
-            dist++;
-            std::cout << "pos+1: " << dist << '\n';
-            pos = (pos + 1) % 6;
-            continue;
+            dist += 6;
         }
-
-        while (colors[i] != order[(pos + 1) % 6])
+        else
         {
-            dist++;
-            std::cout << "whiledist: " << dist << '\n';
-            pos = (pos + 1) % 6;
+            while (colors[i] != order[pos])
+            {
+                dist++;
+                pos = (pos + 1) % 6;
+            }
         }
     }
 
